@@ -2,331 +2,642 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Engagement Invitation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Jayamani & Malavika – Engagement</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Quicksand:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 
 <style>
 
-*{
-box-sizing:border-box;
-margin:0;
-padding:0;
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-body{
-font-family:'Poppins',sans-serif;
-background:linear-gradient(135deg,#ffdde1,#ee9ca7);
-overflow:hidden;
-text-align:center;
+:root {
+  --rose:      #b33951;
+  --rose-deep: #7d1f33;
+  --gold:      #c9973a;
+  --gold-lt:   #e8c47a;
+  --cream:     #fdf8f2;
+  --blush:     #f9eaf0;
+  --dark:      #1e0a12;
+  --text:      #3e1422;
 }
 
-/* COVER SCREEN */
-
-#cover{
-position:fixed;
-width:100%;
-height:100%;
-background:#4b1f2a;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-color:white;
-cursor:pointer;
-z-index:10;
-padding:20px;
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
 }
 
-.envelope{
-font-size:80px;
-animation:float 2s infinite ease-in-out;
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
 }
 
-@keyframes float{
-0%{transform:translateY(0)}
-50%{transform:translateY(-12px)}
-100%{transform:translateY(0)}
+/* ═══════════════════════════════════════
+   COVER SCREEN
+═══════════════════════════════════════ */
+
+#cover {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  z-index: 100;
+  overflow: hidden;
+  background: var(--dark);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
-#cover h1{
-font-family:'Great Vibes',cursive;
-font-size:50px;
-margin-top:10px;
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 100% 70% at 50% 0%,   #5a1020 0%, transparent 65%),
+    radial-gradient(ellipse 70%  50% at 0%   100%, #2e0b17 0%, transparent 60%),
+    radial-gradient(ellipse 70%  50% at 100% 100%, #380e1c 0%, transparent 60%);
+  background-color: var(--dark);
 }
 
-#cover p{
-margin-top:10px;
-font-size:18px;
-opacity:.9;
+.cover-silk {
+  position: absolute;
+  inset: 0;
+  opacity: .04;
+  background-image: repeating-linear-gradient(
+    0deg, transparent, transparent 2px, rgba(255,255,255,1) 2px, rgba(255,255,255,1) 3px
+  );
 }
 
-/* INVITATION */
+.c-corner {
+  position: absolute;
+  color: var(--gold);
+  opacity: .45;
+  font-size: clamp(28px, 5vw, 52px);
+  line-height: 1;
+  pointer-events: none;
+}
+.c-corner.tl { top: clamp(14px,3vw,30px); left:  clamp(14px,3vw,30px); }
+.c-corner.tr { top: clamp(14px,3vw,30px); right: clamp(14px,3vw,30px); transform: scaleX(-1); }
+.c-corner.bl { bottom: clamp(14px,3vw,30px); left:  clamp(14px,3vw,30px); transform: scaleY(-1); }
+.c-corner.br { bottom: clamp(14px,3vw,30px); right: clamp(14px,3vw,30px); transform: scale(-1,-1); }
 
-#invitation{
-display:none;
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px;
+.cover-rule {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(200px, 55vw, 360px);
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+.cover-rule.top    { top:    clamp(50px, 9vw, 80px); }
+.cover-rule.bottom { bottom: clamp(50px, 9vw, 80px); }
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(6px, 1.8vw, 14px);
+  padding: clamp(20px, 5vw, 56px);
+  width: 100%;
 }
 
-.card{
-background:white;
-padding:40px;
-border-radius:20px;
-box-shadow:0 20px 50px rgba(0,0,0,.25);
-max-width:500px;
-width:100%;
-animation:fade 2s ease;
+.cover-envelope {
+  font-size: clamp(52px, 11vw, 90px);
+  line-height: 1;
+  animation: floatEnv 3s ease-in-out infinite;
+  filter: drop-shadow(0 6px 20px rgba(201,151,58,.4));
 }
 
-@keyframes fade{
-from{opacity:0;transform:scale(.8)}
-to{opacity:1;transform:scale(1)}
+@keyframes floatEnv {
+  0%,100% { transform: translateY(0) rotate(-4deg) scale(1); }
+  50%      { transform: translateY(-14px) rotate(4deg) scale(1.04); }
 }
 
-.title{
-font-family:'Great Vibes',cursive;
-font-size:42px;
-color:#b33951;
+.cover-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(9px, 1.8vw, 13px);
+  font-weight: 300;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  opacity: .85;
 }
 
-.rings{
-font-size:35px;
-margin:10px 0;
-animation:ring 2s infinite;
+.cover-names {
+  font-family: 'Quicksand', sans-serif;
+  font-size: clamp(38px, 10vw, 76px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  text-shadow: 0 2px 28px rgba(201,151,58,.45);
+  letter-spacing: .02em;
 }
 
-@keyframes ring{
-0%{transform:scale(1)}
-50%{transform:scale(1.2)}
-100%{transform:scale(1)}
+.cover-names .cover-amp {
+  font-size: .58em;
+  color: var(--gold-lt);
+  display: block;
+  line-height: 1.1;
 }
 
-.names{
-font-family:'Great Vibes',cursive;
-font-size:55px;
-margin:20px 0;
-color:#b33951;
+.cover-ring-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 16px);
+  width: clamp(180px, 44vw, 300px);
+  color: var(--gold);
+  justify-content: center;
+}
+.cover-ring-row::before,
+.cover-ring-row::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-lt), transparent);
+}
+.cover-ring-icon {
+  font-size: clamp(16px, 3.5vw, 26px);
+  animation: ringPop 2.4s ease-in-out infinite;
+}
+@keyframes ringPop {
+  0%,100% { transform: scale(1); }
+  50%      { transform: scale(1.25); }
 }
 
-.details{
-font-size:18px;
-line-height:1.7;
+.cover-cta {
+  font-family: 'DM Sans', sans-serif;
+  font-style: italic;
+  font-size: clamp(13px, 2.6vw, 17px);
+  font-weight: 300;
+  color: rgba(255,255,255,.7);
+  letter-spacing: .06em;
+  animation: breathe 2.2s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,100% { opacity: .65; }
+  50%      { opacity: 1; }
 }
 
-.mapbtn{
-margin-top:25px;
-padding:12px 28px;
-background:#b33951;
-border:none;
-border-radius:30px;
-color:white;
-font-size:16px;
-cursor:pointer;
-transition:.3s;
+.cover-arrow {
+  display: block;
+  font-size: clamp(15px, 3vw, 20px);
+  margin-top: 2px;
+  animation: arrowBounce 1.8s ease-in-out infinite;
+}
+@keyframes arrowBounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(7px); }
 }
 
-.mapbtn:hover{
-background:#8f2c40;
+/* ═══════════════════════════════════════
+   INVITATION CARD
+═══════════════════════════════════════ */
+
+#invitation {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%,   #f6d8e2 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 0%  100%,  #f3ccd8 0%, transparent 55%),
+    radial-gradient(ellipse 55% 40% at 100% 80%,  #fde5ec 0%, transparent 55%);
+  background-color: var(--cream);
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 5vw, 56px) clamp(14px, 4vw, 28px);
+  animation: pageIn .7s ease both;
 }
 
-/* FLOWERS */
-
-.flower{
-position:fixed;
-top:-20px;
-font-size:22px;
-animation:fall linear infinite;
+@keyframes pageIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
-@keyframes fall{
-to{
-transform:translateY(110vh) rotate(360deg);
-}
-}
+.card {
+  background: rgba(255,255,255,.93);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: clamp(18px, 3.5vw, 30px);
+  box-shadow:
+    0 2px 4px rgba(179,57,81,.05),
+    0 16px 48px rgba(179,57,81,.14),
+    0 0 0 1px rgba(179,57,81,.09);
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  animation: cardSlide .85s cubic-bezier(.22,1,.36,1) both;
 
-/* FIREWORK */
-
-.firework{
-position:fixed;
-width:6px;
-height:6px;
-background:gold;
-border-radius:50%;
-animation:explode 1s linear forwards;
-}
-
-@keyframes explode{
-0%{transform:scale(1);opacity:1}
-100%{transform:scale(20);opacity:0}
-}
-
-/* MOBILE RESPONSIVE */
-
-@media (max-width:600px){
-
-.envelope{
-font-size:60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(32px, 7vw, 60px) clamp(24px, 6vw, 52px);
 }
 
-#cover h1{
-font-size:36px;
+@keyframes cardSlide {
+  from { opacity: 0; transform: translateY(44px) scale(.95); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);   }
 }
 
-.card{
-padding:25px;
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border-radius: clamp(10px, 2vw, 20px);
+  border: 1px solid rgba(179,57,81,.12);
+  pointer-events: none;
 }
 
-.names{
-font-size:40px;
+.k-corner {
+  position: absolute;
+  font-size: clamp(16px, 3vw, 24px);
+  color: var(--gold);
+  opacity: .25;
+  line-height: 1;
+  pointer-events: none;
+}
+.k-corner.tl { top: 16px; left:  16px; }
+.k-corner.tr { top: 16px; right: 16px; transform: scaleX(-1); }
+.k-corner.bl { bottom: 16px; left:  16px; transform: scaleY(-1); }
+.k-corner.br { bottom: 16px; right: 16px; transform: scale(-1,-1); }
+
+.tag {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(8px, 1.6vw, 11px);
+  font-weight: 400;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
 }
 
-.title{
-font-size:32px;
+.heading {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(22px, 5vw, 34px);
+  font-weight: 600;
+  color: var(--rose);
+  line-height: 1.2;
 }
 
-.details{
-font-size:16px;
+.rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 14px);
+  width: 100%;
+  max-width: 300px;
+  margin: clamp(10px, 2.5vw, 18px) auto;
+  color: var(--gold);
+}
+.rule::before,
+.rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201,151,58,.55), transparent);
+}
+.rule-icon {
+  font-size: clamp(20px, 4vw, 30px);
+  flex-shrink: 0;
+  animation: ringPop 2.4s ease-in-out infinite;
 }
 
+.names {
+  font-family: 'Quicksand', sans-serif;
+  font-size: clamp(40px, 10vw, 72px);
+  font-weight: 700;
+  color: var(--rose-deep);
+  line-height: 1.2;
+  text-shadow: 0 2px 14px rgba(179,57,81,.13);
+  letter-spacing: .01em;
+  margin: 0;
+}
+.amp {
+  display: block;
+  font-size: .62em;
+  color: var(--gold);
+  line-height: 1.1;
+}
+
+.prose {
+  font-family: 'DM Sans', sans-serif;
+  font-style: italic;
+  font-size: clamp(14px, 2.6vw, 17px);
+  font-weight: 300;
+  color: var(--text);
+  line-height: 1.9;
+  opacity: .82;
+  margin: clamp(12px, 3vw, 20px) 0 clamp(16px, 3.5vw, 26px);
+  max-width: 360px;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2vw, 16px);
+  width: 100%;
+}
+
+.det-card {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(12px, 2.5vw, 18px);
+  background: linear-gradient(135deg, rgba(249,234,240,.65), rgba(253,248,242,.85));
+  border: 1px solid rgba(179,57,81,.1);
+  border-radius: clamp(12px, 2vw, 18px);
+  padding: clamp(13px, 2.5vw, 18px) clamp(18px, 3.5vw, 26px);
+  text-align: left;
+}
+
+.det-icon {
+  font-size: clamp(22px, 4.5vw, 34px);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.det-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(8px, 1.5vw, 10px);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 4px;
+}
+
+.det-value {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(13px, 2.5vw, 16px);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.footer-line {
+  font-family: 'DM Sans', sans-serif;
+  font-style: italic;
+  font-size: clamp(14px, 2.5vw, 17px);
+  font-weight: 300;
+  color: var(--rose);
+  opacity: .75;
+  margin-top: clamp(16px, 3.5vw, 26px);
+  max-width: 340px;
+}
+
+.map-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: clamp(18px, 3.5vw, 28px);
+  padding: clamp(12px, 2.5vw, 16px) clamp(30px, 6vw, 46px);
+  background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+  border: none;
+  border-radius: 100px;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(12px, 2vw, 15px);
+  font-weight: 600;
+  letter-spacing: .1em;
+  cursor: pointer;
+  box-shadow: 0 6px 26px rgba(179,57,81,.38);
+  transition: transform .25s, box-shadow .25s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.map-btn:hover  { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 34px rgba(179,57,81,.46); }
+.map-btn:active { transform: translateY(0) scale(.97); }
+.map-btn:focus  { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* ═══════════════════════════════════════
+   FALLING PETALS & SPARKLES
+═══════════════════════════════════════ */
+
+.petal {
+  position: fixed;
+  top: -40px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 200;
+  animation: petalFall linear forwards;
+}
+
+@keyframes petalFall {
+  0%   { opacity: 1; transform: translateY(0)      rotate(0deg)   translateX(0px); }
+  40%  { opacity: .9; transform: translateY(42vh)  rotate(160deg) translateX(18px); }
+  100% { opacity: 0; transform: translateY(108vh)  rotate(340deg) translateX(-22px); }
+}
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 199;
+  animation: sparkFade .9s ease-out forwards;
+}
+@keyframes sparkFade {
+  0%   { transform: scale(0);   opacity: 1; }
+  55%  { transform: scale(1.5); opacity: .8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
 
 </style>
 </head>
-
 <body>
 
-<!-- MUSIC -->
-
-<audio id="music" loop>
-<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8c3f7a4e0e.mp3?filename=wedding-ambient-11047.mp3">
+<audio id="music" loop preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8c3f7a4e0e.mp3?filename=wedding-ambient-11047.mp3" type="audio/mpeg">
 </audio>
 
-<!-- COVER -->
+<!-- ══════════ COVER ══════════ -->
 
-<div id="cover" onclick="openInvite()">
+<div id="cover" onclick="openInvite()" role="button" tabindex="0"
+     aria-label="Open engagement invitation for Jayamani and Malavika">
 
-<div class="envelope">💌</div>
+  <div class="cover-bg"></div>
+  <div class="cover-silk"></div>
 
-<h1>Jayamani & Malavika</h1>
+  <span class="c-corner tl">❧</span>
+  <span class="c-corner tr">❧</span>
+  <span class="c-corner bl">❧</span>
+  <span class="c-corner br">❧</span>
 
-<p>Tap to Open Invitation</p>
+  <div class="cover-rule top"></div>
+  <div class="cover-rule bottom"></div>
+
+  <div class="cover-content">
+    <div class="cover-envelope">💌</div>
+
+    <div class="cover-eyebrow">An Engagement Invitation</div>
+
+    <div class="cover-names">
+      Jayamani
+      <span class="cover-amp">&amp;</span>
+      Malavika
+    </div>
+
+    <div class="cover-ring-row">
+      <span class="cover-ring-icon">💍</span>
+    </div>
+
+    <div class="cover-cta">
+      Tap to open your invitation
+      <span class="cover-arrow">↓</span>
+    </div>
+  </div>
 
 </div>
 
-<!-- INVITATION -->
+<!-- ══════════ INVITATION ══════════ -->
 
 <div id="invitation">
+  <div class="card">
 
-<div class="card">
+    <span class="k-corner tl">✦</span>
+    <span class="k-corner tr">✦</span>
+    <span class="k-corner bl">✦</span>
+    <span class="k-corner br">✦</span>
 
-<div class="title">Engagement Invitation</div>
+    <div class="tag">Engagement Celebration</div>
 
-<div class="rings">💍</div>
+    <div class="heading">With Great Joy</div>
 
-<div class="names">
-Jayamani <br> & <br> Malavika
-</div>
+    <div class="rule">
+      <span class="rule-icon">💍</span>
+    </div>
 
-<div class="details">
+    <div class="names">
+      Jayamani
+      <span class="amp">&amp;</span>
+      Malavika
+    </div>
 
-Together with their families,<br>
-they request the honor of your presence<br>
-to celebrate their engagement.
+    <p class="prose">
+      Together with their beloved families,<br>
+      they joyfully request the honour<br>
+      of your presence at their engagement.
+    </p>
 
-<br><br>
+    <div class="details">
 
-📅 <b>8 March 2026</b>
+      <div class="det-card">
+        <div class="det-icon">📅</div>
+        <div>
+          <div class="det-label">Date</div>
+          <div class="det-value">Sunday, 8 March 2026</div>
+        </div>
+      </div>
 
-<br><br>
+      <div class="det-card">
+        <div class="det-icon">📍</div>
+        <div>
+          <div class="det-label">Venue</div>
+          <div class="det-value">Veppur, Gudiyattam<br>Vellore, Tamil Nadu</div>
+        </div>
+      </div>
 
-📍 <b>
-Veppur, Gudiyattam<br>
-Vellore, Tamil Nadu
-</b>
+    </div>
 
-<br><br>
+    <p class="footer-line">Your presence will make our day truly memorable ❤️</p>
 
-Your presence will make our day truly memorable ❤️
+    <button class="map-btn" onclick="window.open('')" aria-label="View location on map">
+      📍 &nbsp;View Location
+    </button>
 
-</div>
-
-<button class="mapbtn"
-onclick="window.open('https://maps.google.com/?q=Veppur Gudiyattam Vellore')">
-
-View Location 📍
-
-</button>
-
-</div>
-
+  </div>
 </div>
 
 <script>
 
-function openInvite(){
+function openInvite() {
+  var cover  = document.getElementById("cover");
+  var invite = document.getElementById("invitation");
 
-document.getElementById("cover").style.display="none"
-document.getElementById("invitation").style.display="flex"
+  cover.style.transition = "opacity .55s ease, transform .55s ease";
+  cover.style.opacity    = "0";
+  cover.style.transform  = "scale(1.07)";
 
-document.getElementById("music").play()
+  setTimeout(function () {
+    cover.style.display  = "none";
+    invite.style.display = "flex";
+    startEffects();
+  }, 520);
 
-flowers()
-fireworks()
-
+  var music = document.getElementById("music");
+  music.volume = 0.38;
+  music.play().catch(function () {});
 }
 
-/* FLOWERS */
+document.getElementById("cover").addEventListener("keydown", function (e) {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openInvite(); }
+});
 
-function flowers(){
+var PETALS   = ["🌸","🌺","🌷","🌹","💮","🏵️"];
+var SPARKLES = ["✨","💫","⭐","🌟"];
 
-setInterval(()=>{
-
-let f=document.createElement("div")
-
-f.className="flower"
-
-f.innerHTML="🌸"
-
-f.style.left=Math.random()*100+"vw"
-
-f.style.animationDuration=(Math.random()*3+3)+"s"
-
-document.body.appendChild(f)
-
-setTimeout(()=>f.remove(),6000)
-
-},300)
-
+function startEffects() {
+  burstPetals();
+  loopSparkles();
 }
 
-/* FIREWORKS */
+function burstPetals() {
+  var n = 0;
+  var id = setInterval(function () {
+    spawnPetal();
+    n++;
+    if (n >= 55) {
+      clearInterval(id);
+      setInterval(spawnPetal, 700);
+    }
+  }, 160);
+}
 
-function fireworks(){
+function spawnPetal() {
+  var el = document.createElement("div");
+  el.className   = "petal";
+  el.textContent = PETALS[Math.floor(Math.random() * PETALS.length)];
+  el.style.left  = (Math.random() * 100) + "vw";
+  el.style.fontSize = (Math.random() * 10 + 14) + "px";
+  var dur = Math.random() * 4 + 5;
+  el.style.animationDuration = dur + "s";
+  el.style.animationDelay   = (Math.random() * .4) + "s";
+  document.body.appendChild(el);
+  setTimeout(function () { el.remove(); }, (dur + .6) * 1000);
+}
 
-setInterval(()=>{
-
-let fw=document.createElement("div")
-
-fw.className="firework"
-
-fw.style.left=Math.random()*100+"vw"
-
-fw.style.top=Math.random()*100+"vh"
-
-document.body.appendChild(fw)
-
-setTimeout(()=>fw.remove(),1000)
-
-},500)
-
+function loopSparkles() {
+  setInterval(function () {
+    var el = document.createElement("div");
+    el.className   = "sparkle";
+    el.textContent = SPARKLES[Math.floor(Math.random() * SPARKLES.length)];
+    el.style.left  = (Math.random() * 88 + 6) + "vw";
+    el.style.top   = (Math.random() * 88 + 6) + "vh";
+    el.style.fontSize = (Math.random() * 12 + 12) + "px";
+    document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 950);
+  }, 320);
 }
 
 </script>
-
 </body>
 </html>
