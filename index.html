@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engagement Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+overflow:hidden;
+text-align:center;
+}
+
+/* COVER SCREEN */
+
+#cover{
+position:fixed;
+width:100%;
+height:100%;
+background:#4b1f2a;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+cursor:pointer;
+z-index:10;
+padding:20px;
+}
+
+.envelope{
+font-size:80px;
+animation:float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+100%{transform:translateY(0)}
+}
+
+#cover h1{
+font-family:'Great Vibes',cursive;
+font-size:50px;
+margin-top:10px;
+}
+
+#cover p{
+margin-top:10px;
+font-size:18px;
+opacity:.9;
+}
+
+/* INVITATION */
+
+#invitation{
+display:none;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 20px 50px rgba(0,0,0,.25);
+max-width:500px;
+width:100%;
+animation:fade 2s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(.8)}
+to{opacity:1;transform:scale(1)}
+}
+
+.title{
+font-family:'Great Vibes',cursive;
+font-size:42px;
+color:#b33951;
+}
+
+.rings{
+font-size:35px;
+margin:10px 0;
+animation:ring 2s infinite;
+}
+
+@keyframes ring{
+0%{transform:scale(1)}
+50%{transform:scale(1.2)}
+100%{transform:scale(1)}
+}
+
+.names{
+font-family:'Great Vibes',cursive;
+font-size:55px;
+margin:20px 0;
+color:#b33951;
+}
+
+.details{
+font-size:18px;
+line-height:1.7;
+}
+
+.mapbtn{
+margin-top:25px;
+padding:12px 28px;
+background:#b33951;
+border:none;
+border-radius:30px;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+.mapbtn:hover{
+background:#8f2c40;
+}
+
+/* FLOWERS */
+
+.flower{
+position:fixed;
+top:-20px;
+font-size:22px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+/* FIREWORK */
+
+.firework{
+position:fixed;
+width:6px;
+height:6px;
+background:gold;
+border-radius:50%;
+animation:explode 1s linear forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1);opacity:1}
+100%{transform:scale(20);opacity:0}
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width:600px){
+
+.envelope{
+font-size:60px;
+}
+
+#cover h1{
+font-size:36px;
+}
+
+.card{
+padding:25px;
+}
+
+.names{
+font-size:40px;
+}
+
+.title{
+font-size:32px;
+}
+
+.details{
+font-size:16px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8c3f7a4e0e.mp3?filename=wedding-ambient-11047.mp3">
+</audio>
+
+<!-- COVER -->
+
+<div id="cover" onclick="openInvite()">
+
+<div class="envelope">💌</div>
+
+<h1>Jayamani & Malavika</h1>
+
+<p>Tap to Open Invitation</p>
+
+</div>
+
+<!-- INVITATION -->
+
+<div id="invitation">
+
+<div class="card">
+
+<div class="title">Engagement Invitation</div>
+
+<div class="rings">💍</div>
+
+<div class="names">
+Jayamani <br> & <br> Malavika
+</div>
+
+<div class="details">
+
+Together with their families,<br>
+they request the honor of your presence<br>
+to celebrate their engagement.
+
+<br><br>
+
+📅 <b>8 March 2026</b>
+
+<br><br>
+
+📍 <b>
+Veppur, Gudiyattam<br>
+Vellore, Tamil Nadu
+</b>
+
+<br><br>
+
+Your presence will make our day truly memorable ❤️
+
+</div>
+
+<button class="mapbtn"
+onclick="window.open('https://maps.google.com/?q=Veppur Gudiyattam Vellore')">
+
+View Location 📍
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function openInvite(){
+
+document.getElementById("cover").style.display="none"
+document.getElementById("invitation").style.display="flex"
+
+document.getElementById("music").play()
+
+flowers()
+fireworks()
+
+}
+
+/* FLOWERS */
+
+function flowers(){
+
+setInterval(()=>{
+
+let f=document.createElement("div")
+
+f.className="flower"
+
+f.innerHTML="🌸"
+
+f.style.left=Math.random()*100+"vw"
+
+f.style.animationDuration=(Math.random()*3+3)+"s"
+
+document.body.appendChild(f)
+
+setTimeout(()=>f.remove(),6000)
+
+},300)
+
+}
+
+/* FIREWORKS */
+
+function fireworks(){
+
+setInterval(()=>{
+
+let fw=document.createElement("div")
+
+fw.className="firework"
+
+fw.style.left=Math.random()*100+"vw"
+
+fw.style.top=Math.random()*100+"vh"
+
+document.body.appendChild(fw)
+
+setTimeout(()=>fw.remove(),1000)
+
+},500)
+
+}
+
+</script>
+
+</body>
+</html>
